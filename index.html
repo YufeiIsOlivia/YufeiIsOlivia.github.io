@@ -101,7 +101,8 @@ footer{text-align:center;color:var(--muted);font:13px Inter,sans-serif;padding:3
 <section id="clinical">
   <h2>Clinical &amp; Healthcare Projects</h2>
   <div class="job">
-    <div class="co"><a href="https://github.com/YufeiIsOlivia/Mortality-prediction-in-patients-with-heart-failure-combined-with-hypertension-in-ICU">ICU Mortality Prediction for Heart Failure with Hypertension</a></div>
+    <div class="co">ICU Mortality Prediction for Heart Failure with Hypertension</div>
+    <div class="meta"><a href="https://github.com/YufeiIsOlivia/Mortality-prediction-in-patients-with-heart-failure-combined-with-hypertension-in-ICU">View on GitHub →</a></div>
     <div class="meta">USC · 2024 · MIMIC-IV</div>
     <p>Built an interpretable model to predict in-hospital mortality for ICU patients with heart failure and hypertension. Using a MIMIC-IV cohort of 3,748 patients, the tuned Random Forest reached a ROC-AUC of 0.886 (95% CI 0.852–0.919), 0.12 above the 0.764 reported in a published benchmark study.</p>
     <details class="hl"><summary><span class="more">Show more</span><span class="less">Show less</span></summary>
@@ -114,16 +115,17 @@ footer{text-align:center;color:var(--muted);font:13px Inter,sans-serif;padding:3
     <p><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">SHAP</span><span class="tag">MIMIC-IV</span></p>
   </div>
   <div class="job">
-    <div class="co"><a href="https://github.com/YufeiIsOlivia/Hospital-Readmission-Prediction-Pipeline-on-Google-Cloud">Hospital Readmission Prediction Pipeline on Google Cloud</a></div>
+    <div class="co">Hospital Readmission Prediction Pipeline on Google Cloud</div>
+    <div class="meta"><a href="https://github.com/YufeiIsOlivia/Hospital-Readmission-Prediction-Pipeline-on-Google-Cloud">View on GitHub →</a></div>
     <div class="meta">USC · Business Intelligence &amp; MLOps</div>
-    <p>Built end-to-end training and inference pipelines on Google Cloud that predict 30-day readmission from anonymized records of 8,000+ patients across three hospitals, so providers can flag high-risk patients early and plan resources. The tuned XGBoost reached a test F1 of 0.77, and an AutoML ensemble reached 0.88.</p>
+    <p>Built end-to-end training and inference pipelines with Kubeflow Pipelines (KFP) on Vertex AI that predict 30-day readmission from anonymized records of 8,000+ patients across three hospitals, so providers can flag high-risk patients early and plan resources. The tuned XGBoost reached a test F1 of 0.77, and an AutoML ensemble reached 0.88.</p>
     <details class="hl"><summary><span class="more">Show more</span><span class="less">Show less</span></summary>
     <ul class="hl">
       <li><b>Data Preparation:</b> Handled missing data with mean imputation or an explicit “missing” category, log-transformed skewed utilization features, encoded and scaled the features, and used SMOTE to balance the classes.</li>
       <li><b>Modeling:</b> Compared Logistic Regression, Random Forest, XGBoost, and neural networks, then grid-search tuned XGBoost. Benchmarked against a 25-model AutoML ensemble to weigh accuracy against interpretability.</li>
-      <li><b>MLOps:</b> Built reproducible training and inference pipelines that reuse the same preprocessing steps and the imputation parameters learned in training, from data prep through model assessment and prediction.</li>
+      <li><b>MLOps:</b> Built each step as a Kubeflow Pipelines (KFP) component and ran the training and inference pipelines on Vertex AI, with artifacts stored in Cloud Storage. The inference pipeline reuses the trained model, scaler, and imputation values so that new data is processed the same way as training data.</li>
     </ul></details>
-    <p><span class="tag">Google Cloud</span><span class="tag">AutoML</span><span class="tag">XGBoost</span><span class="tag">SMOTE</span><span class="tag">ML Pipelines</span></p>
+    <p><span class="tag">Kubeflow Pipelines</span><span class="tag">Vertex AI</span><span class="tag">AutoML</span><span class="tag">XGBoost</span><span class="tag">SMOTE</span></p>
   </div>
 </section>
 
