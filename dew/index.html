@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>dew · Yufei (Olivia) Wu</title>
+<meta name="description" content="Product case study for dew, a skin care diary with one photo a day.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#45413b;--deep:#35312c;--soft:#6b665e;--bone:#f0eeea;--line:#d9d4cb;--blush:#e3b9a3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Helvetica Neue","Inter Tight",Helvetica,Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-weight:600;letter-spacing:-.045em;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,52px)}h3{font-size:26px;letter-spacing:-.035em}
+p{max-width:62ch;text-wrap:pretty}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(56px,8vw,112px) max(5vw,20px)}.in{max-width:1160px;margin:auto}
+.bone{background:var(--bone)}.dark{background:var(--deep);color:#f6f3ee}
+.phone{position:relative;aspect-ratio:660/1435;border-radius:13.5%/6.2%;overflow:hidden;background:#fff;border:6px solid #2b2824;box-shadow:0 30px 60px -24px rgba(69,55,40,.45)}
+.phone img{width:100%;height:100%;object-fit:cover}
+.phone::after{content:"";position:absolute;top:1.5%;left:50%;width:25%;height:3.9%;translate:-50%;background:#000;border-radius:99px}
+
+header{background:#e9e5df url(img/cover.jpg) 50% 22%/cover;padding:0 max(5vw,20px);overflow:hidden}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:end;min-height:min(820px,92vh)}
+header .txt{padding:64px 0 clamp(48px,7vw,88px)}
+h1{font-size:clamp(84px,13vw,168px);line-height:.85;letter-spacing:-.07em}
+header .lead{font-size:clamp(20px,2.1vw,26px);line-height:1.35;letter-spacing:-.02em;margin:28px 0 24px;max-width:24ch}
+header .meta{color:#57524a;font-size:16px}
+.pair{display:flex;justify-content:center;align-items:flex-start;height:100%;padding-top:72px;margin-bottom:-90px}
+.pair .phone{flex:0 0 min(290px,56%)}.pair .phone+.phone{margin:96px 0 0 -15%}
+
+.why{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 6vw}
+.why p+p{margin-top:16px}
+.steps{display:grid;gap:clamp(64px,8vw,112px);margin-top:clamp(40px,5vw,72px)}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:7vw;align-items:center}
+.step:nth-child(even){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.step:nth-child(even) .pic{order:-1}
+.step p{margin-top:14px}
+.pic{background:var(--bone);border-radius:28px;padding:48px 24px 0;display:flex;justify-content:center;gap:20px;align-items:flex-start;overflow:hidden;max-height:560px}
+.pic .phone{flex:0 0 min(270px,80%)}.pic.two .phone{flex:0 1 250px}
+.pic.crop{padding:32px;align-items:center}.pic.crop img{width:min(440px,100%)}
+.note{font-size:14px;color:var(--soft);margin-top:32px}
+
+.dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:56px}
+.dec li{border-top:1px solid #6d665d;padding-top:22px;display:flex;flex-direction:column}
+.dec p{margin-top:14px;color:#ddd7ce}.dec .cost{margin-top:auto;padding-top:22px;color:var(--blush)}
+
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:48px}
+.flow li{background:#fff;border-radius:18px;padding:22px;position:relative}
+.flow li:not(:last-child)::after{content:"";position:absolute;right:-13px;top:50%;width:14px;height:14px;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%);z-index:1;translate:0 -50%}
+.flow b{font-weight:600;font-size:19px;letter-spacing:-.02em}.flow span{display:block;margin-top:8px;font-size:15px;color:var(--soft)}
+.rules{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 5vw;margin-top:64px}
+.rules li{border-top:1px solid var(--line);padding:14px 0}.rules li:last-child{border-bottom:1px solid var(--line)}
+
+.test{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px 7vw;align-items:center}
+.dots{display:grid;grid-template-columns:repeat(9,1fr);gap:clamp(6px,1vw,12px)}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--blush)}.dots i.no{background:none;border:2px solid var(--line)}
+.test p{margin-top:16px}.cap{font-size:15px;color:var(--soft)}
+
+.next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 6vw}
+.next ul{margin-top:22px}.next li{padding:14px 0;border-top:1px solid var(--line)}
+footer .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 6vw}
+footer p+p{margin-top:14px}footer small{font-size:14px;color:#c9c2b8;display:block;margin-top:28px;max-width:70ch}
+
+@media(max-width:820px){
+header .in,.why,.step,.step:nth-child(even),.rules,.test,.next,footer .in{grid-template-columns:minmax(0,1fr)}
+header .txt{padding:56px 0 0}.pair{padding-top:8px;height:auto;max-height:520px;margin-bottom:0}.pair .phone{flex-basis:min(250px,54%)}.pair .phone+.phone{margin-top:56px}
+.step{gap:28px}.step:nth-child(even) .pic{order:0}.pic{padding:32px 16px 0;max-height:500px}.pic.two{gap:12px}.pic.crop{padding:20px}
+.dec{grid-template-columns:minmax(0,1fr)}.dec .cost{margin-top:0;padding-top:14px}
+.flow{grid-template-columns:minmax(0,1fr)}.flow li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-13px;translate:-50% 0;rotate:90deg}}
+.back{position:absolute;z-index:1;top:16px;left:max(5vw,20px);font-size:15px;padding:10px 0}
+</style></head><body>
+<a class="back" href="../products.html">← Products &amp; Ideas</a>
+
+<header><div class="in">
+<div class="txt"><h1>dew</h1>
+<p class="lead">One face photo a day, a calm read of your skin, and a simple plan.</p>
+<p class="meta">Product case study, 2026<br>Working prototype for iPhone and web</p></div>
+<div class="pair"><div class="phone"><img src="img/home.jpg" alt="Dew home screen: good evening, take today's photo"></div>
+<div class="phone"><img src="img/plan.jpg" alt="Dew skin read with what we see and the plan"></div></div>
+</div></header>
+
+<main>
+<section class="band"><div class="in why">
+<h2>skin changes slowly. mirrors only show today.</h2>
+<div><p>It is hard to tell whether a routine is working. Changes take weeks, memory is unreliable, and most advice is written for everyone at once.</p>
+<p>Dew turns a small daily habit into something you can look back on. It reads one photo, explains what it sees in plain words, and suggests at most three gentle things to do.</p></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+<h2>the daily loop</h2>
+<ol class="steps">
+<li class="step"><div><h3>say how it feels</h3><p>A photo can't show stinging or tightness. So after taking one, people can tap how their skin feels and what else is going on. The read takes both into account.</p></div>
+<div class="pic crop"><img src="img/feel.jpg" alt="Options for how skin feels, with feels tight selected, and for what is going on, with slept badly selected"></div></li>
+<li class="step"><div><h3>get a calm read</h3><p>Five scores show the direction of travel, and a few short lines say what is visible. The copy reminds people to watch the week, not the day.</p></div>
+<div class="pic"><div class="phone"><img src="img/today.jpg" alt="Today's read with an overall score of 80 and the line calm, clear, glazed"></div></div></li>
+<li class="step"><div><h3>see it over time</h3><p>The calendar fills up with daily photos. A slider compares any two dates, for the full face or one area such as the forehead or chin.</p></div>
+<div class="pic two"><div class="phone"><img src="img/progress.jpg" alt="Calendar of daily photos and scores"></div><div class="phone"><img src="img/calendar.jpg" alt="Before and after slider comparing two dates"></div></div></li>
+<li class="step"><div><h3>keep what helps</h3><p>A suggestion joins the morning or night routine in one tap, or waits with "not now". Later reads take the routine into account, so advice doesn't pile up.</p></div>
+<div class="pic"><div class="phone"><img src="img/routine.jpg" alt="Routine screen with two suggested steps and a checklist"></div></div></li>
+</ol>
+<p class="note">Screens are from the running iPhone app. The diary shown is its built-in sample, with made-up scores and a rendered face, so no real person's photo appears here.</p>
+</div></section>
+
+<section class="band dark"><div class="in">
+<h2>three decisions that shaped it</h2>
+<ul class="dec">
+<li><h3>advice, never a diagnosis</h3><p>Dew describes what is visible and suggests everyday care. It does not name conditions. When something looks like it needs a professional, it is instructed to say so in one calm sentence.</p><p class="cost">The cost: "what is this?" sometimes gets a careful answer, not a direct one.</p></li>
+<li><h3>one read a day</h3><p>Skin doesn't change by the hour. One read keeps the habit small, discourages checking again and again, and makes days easier to compare.</p><p class="cost">The cost: a blurry photo uses up the day. So the iPhone app looks for a whole face before the photo is saved.</p></li>
+<li><h3>the whole face</h3><p>Concerns overlap. Dryness, redness, marks and breakouts can show up together, and care for one can irritate another. Dew looks at everything first, then picks what matters most.</p><p class="cost">The cost: it has to hold back. Three suggestions at most, and only one new active product at a time.</p></li>
+</ul></div></section>
+
+<section class="band bone"><div class="in">
+<h2>how a read works</h2>
+<ol class="flow">
+<li><b>Phone or web</b><span>Today's photo, how skin feels, and an optional note</span></li>
+<li><b>Dew server</b><span>Checks the account and daily limit, then adds the skin profile, routine and previous photo</span></li>
+<li><b>Claude Haiku 5.5</b><span>Lists every concern it finds, then writes scores and advice in a fixed format</span></li>
+<li><b>Private diary</b><span>The result is saved to the person's account, for them to look back on or delete</span></li>
+</ol>
+<div class="rules"><h3>what the model is told to do</h3><ul>
+<li>Never guess at age, or comment on attractiveness or ethnicity.</li>
+<li>Judge redness and marks against the person's own skin tone, and never suggest lightening it.</li>
+<li>Keep to basic care for under 18s, and avoid retinoids in pregnancy.</li>
+<li>If the cause is unclear, suggest only what is safe for all the likely ones.</li>
+</ul></div>
+<div class="rules"><h3>Claude today, Autoderm next</h3><div>
+<p>Today, Anthropic's Claude Haiku 5.5 does every read. It is a small, general model, chosen to keep the cost of a daily habit low.</p>
+<p style="margin-top:14px">Later, I plan to add <a href="https://autoderm.ai/"><strong>Autoderm</strong></a>, an API built specifically for skin images, to better judge when to suggest a dermatologist. Dew would still give care advice, not a diagnosis.</p></div></div>
+</div></section>
+
+<section class="band"><div class="in test">
+<figure><div class="dots" id="dots" role="img" aria-label="36 test photos: 32 read, 4 turned down"></div>
+<figcaption class="cap" style="margin-top:20px">Each dot is one test photo. Filled: 32 read. Outlined: 4 turned down as too blurry or not showing a face.</figcaption></figure>
+<div><h2>tested on 36 real photos</h2>
+<p>30 came from <a href="https://github.com/google-research-datasets/scin">SCIN</a>, an open dataset of skin photos donated by volunteers and labelled by dermatologists. Six were freely licensed photos showing lines and dark circles.</p>
+<p>Another 30 reads tried personal situations. In those, people who were pregnant or under 18 were never told to use retinol, and a changing mole led to "see a dermatologist".</p>
+<p><strong>What this doesn't show:</strong> no dermatologist has reviewed the advice. Dry skin and fine lines are thinly covered. Dew can miss things a doctor would catch, so it is not a screening tool.</p></div>
+</div></section>
+
+<section class="band bone"><div class="in next">
+<div><h2>next</h2><ul>
+<li>Add <a href="https://autoderm.ai/">Autoderm</a>, a specialist skin image API, once the budget allows.</li>
+<li>Have a dermatologist review a set of reads.</li>
+<li>Test more photos of dry skin, fine lines and a wider range of skin tones.</li>
+<li>Run a small beta, with hosting, a privacy policy and verified sign-up in place first.</li></ul></div>
+<div><h2>what a beta should answer</h2><ul>
+<li><strong>Does the habit stick?</strong> Photos per person in week one and week four.</li>
+<li><strong>Is the advice useful?</strong> Share of suggested steps added to a routine, and still ticked two weeks later.</li>
+<li><strong>Is it trusted?</strong> Reads that people say don't match what they see.</li></ul></div>
+</div></section>
+</main>
+
+<footer class="band dark"><div class="in">
+<h2>my role</h2>
+<div><p>I set the concept, scope, product decisions and visual direction, and tried the app on my own iPhone.</p>
+<small>Dew is a working title and a prototype, not a released product. It offers cosmetic care advice only. SCIN is a dataset by Google Research, which is not involved in this project.</small></div>
+</div></footer>
+<script>{document.getElementById('dots').innerHTML=Array.from({length:36},(_,i)=>`<i${i>31?' class="no"':''}></i>`).join('')}</script>
+</body></html>
