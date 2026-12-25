@@ -41,6 +41,12 @@ details.hl{margin-top:6px}details.hl summary{cursor:pointer;font:500 14px Inter,
 .job ul.hl{margin:8px 0 0;padding-left:20px}.job ul.hl li{margin:4px 0}.job ul.hl b{font-weight:600}
 footer{text-align:center;color:var(--muted);font:13px Inter,sans-serif;padding:32px 16px}
 @media (max-width:720px){.wrap{grid-template-columns:1fr;gap:24px}aside{position:static;text-align:center}aside img{margin:0 auto 16px}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:20px}
+.card{display:flex;flex-direction:column;max-width:340px;border:1px solid var(--line);border-radius:12px;overflow:hidden;color:var(--fg)}
+.card:hover{text-decoration:none;border-color:var(--muted)}.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card .shot{display:flex;justify-content:center;gap:14px;height:190px;padding-top:22px;overflow:hidden;background:#e9e5df url(dew/img/cover.jpg) 50% 25%/cover}
+.card .shot img{width:112px;height:auto;align-self:flex-start;border:3px solid #2b2824;border-radius:16px}.card .shot img+img{margin-top:22px}
+.card .body{display:flex;flex-direction:column;gap:6px;padding:16px;line-height:1.5}.card b{font-size:20px;font-weight:600;line-height:1.2}
 </style>
 </head>
 <body>
@@ -153,6 +159,16 @@ footer{text-align:center;color:var(--muted);font:13px Inter,sans-serif;padding:3
   <div class="skill"><div class="meta">Programming</div><p><span class="tag">Python (pandas, scikit-learn, NLTK, matplotlib, seaborn, XGBoost, spaCy, TensorFlow)</span><span class="tag">Spark</span><span class="tag">R</span><span class="tag">SQL</span></p></div>
   <div class="skill"><div class="meta">Analysis</div><p><span class="tag">Statistical Analysis</span><span class="tag">A/B Testing</span><span class="tag">Hypothesis Testing</span><span class="tag">Natural Language Processing</span><span class="tag">Data Modeling</span><span class="tag">Causal Inference (CausalImpact, DiD, Propensity Score Matching, Double ML)</span><span class="tag">Experiment Design &amp; Power Analysis</span><span class="tag">Uplift Modeling</span><span class="tag">LLM</span><span class="tag">Agent Evaluation</span></p></div>
   <div class="skill"><div class="meta">Tools</div><p><span class="tag">Trino</span><span class="tag">Databricks</span><span class="tag">Tableau</span><span class="tag">Power BI</span><span class="tag">Looker</span><span class="tag">Snowflake</span><span class="tag">Google Cloud (Vertex AI, Cloud Storage)</span><span class="tag">AWS (S3, Redshift, SageMaker, QuickSight)</span><span class="tag">MongoDB</span><span class="tag">Git</span><span class="tag">Docker</span><span class="tag">SAP</span><span class="tag">Google Analytics</span><span class="tag">Excel</span><span class="tag">Figma</span><span class="tag">Airflow</span></p></div>
+</section>
+
+<section id="products">
+  <h2>Products &amp; Ideas</h2>
+  <div class="cards">
+    <a class="card" href="dew/">
+      <span class="shot"><img src="dew/img/home.jpg" alt=""><img src="dew/img/plan.jpg" alt=""></span>
+      <span class="body"><b>dew</b><span>A skin care diary: one face photo a day, a calm read of your skin, and a simple plan.</span><span class="meta">Working prototype · iPhone and web · 2026</span></span>
+    </a>
+  </div>
 </section>
 </main>
 </div>
