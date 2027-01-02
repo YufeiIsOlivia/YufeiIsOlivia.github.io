@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PriceSnap · Yufei (Olivia) Wu</title>
+<meta name="description" content="Product case study for PriceSnap, an iPhone app that finds prices from a photo of a product.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1c1c1c;--deep:#171717;--soft:#62605c;--bone:#f2f0ec;--line:#d8d5cf;--blush:#ff7a57}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Helvetica Neue","Inter Tight",Helvetica,Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-weight:600;letter-spacing:-.045em;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,52px)}h3{font-size:26px;letter-spacing:-.035em}
+p{max-width:62ch;text-wrap:pretty}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(56px,8vw,112px) max(5vw,20px)}.in{max-width:1160px;margin:auto}
+.bone{background:var(--bone)}.dark{background:var(--deep);color:#f6f3ee}
+.phone{position:relative;aspect-ratio:660/1435;border-radius:13.5%/6.2%;overflow:hidden;background:#fff;border:6px solid #171717;box-shadow:0 30px 60px -24px rgba(69,55,40,.45)}
+.phone img{width:100%;height:100%;object-fit:cover}
+.phone::after{content:"";position:absolute;top:1.5%;left:50%;width:25%;height:3.9%;translate:-50%;background:#000;border-radius:99px}
+
+header{background:#e9e5df;padding:0 max(5vw,20px);overflow:hidden}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:end;min-height:min(820px,92vh)}
+header .txt{padding:64px 0 clamp(48px,7vw,88px)}
+h1{font-size:clamp(60px,8.6vw,124px);line-height:.95;letter-spacing:-.06em}
+header .lead{font-size:clamp(20px,2.1vw,26px);line-height:1.35;letter-spacing:-.02em;margin:28px 0 24px;max-width:24ch}
+header .meta{color:#55524c;font-size:16px}
+.pair{display:flex;justify-content:center;align-items:flex-start;height:100%;padding-top:72px;margin-bottom:-90px}
+.pair .phone{flex:0 0 min(290px,56%)}.pair .phone+.phone{margin:96px 0 0 -15%}
+
+.why{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 6vw}
+.why p+p{margin-top:16px}
+.steps{display:grid;gap:clamp(64px,8vw,112px);margin-top:clamp(40px,5vw,72px)}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:7vw;align-items:center}
+.step:nth-child(even){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.step:nth-child(even) .pic{order:-1}
+.step p{margin-top:14px}
+.pic{background:var(--bone);border-radius:28px;padding:48px 24px 0;display:flex;justify-content:center;gap:20px;align-items:flex-start;overflow:hidden;max-height:560px}
+.pic .phone{flex:0 0 min(270px,80%)}.pic.two .phone{flex:0 1 250px}
+.pic.crop{padding:32px;align-items:center}.pic.crop img{width:min(440px,100%)}
+.note{font-size:14px;color:var(--soft);margin-top:32px}
+
+.dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:56px}
+.dec li{border-top:1px solid #5c5c5c;padding-top:22px;display:flex;flex-direction:column}
+.dec p{margin-top:14px;color:#d6d6d6}.dec .cost{margin-top:auto;padding-top:22px;color:var(--blush)}
+
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:48px}
+.flow li{background:#fff;border-radius:18px;padding:22px;position:relative}
+.flow li:not(:last-child)::after{content:"";position:absolute;right:-13px;top:50%;width:14px;height:14px;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%);z-index:1;translate:0 -50%}
+.flow b{font-weight:600;font-size:19px;letter-spacing:-.02em}.flow span{display:block;margin-top:8px;font-size:15px;color:var(--soft)}
+.rules{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 5vw;margin-top:64px}
+.rules li{border-top:1px solid var(--line);padding:14px 0}.rules li:last-child{border-bottom:1px solid var(--line)}
+
+.test{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px 7vw;align-items:center}
+
+.next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 6vw}
+.next ul{margin-top:22px}.next li{padding:14px 0;border-top:1px solid var(--line)}
+footer .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 6vw}
+footer p+p{margin-top:14px}footer small{font-size:14px;color:#c4c4c4;display:block;margin-top:28px;max-width:70ch}
+
+@media(max-width:820px){
+header .in,.why,.step,.step:nth-child(even),.rules,.next,footer .in{grid-template-columns:minmax(0,1fr)}
+header .txt{padding:84px 0 0}.pair{padding-top:8px;height:auto;max-height:520px;margin-bottom:0}.pair .phone{flex-basis:min(250px,54%)}.pair .phone+.phone{margin-top:56px}
+.step{gap:28px}.step:nth-child(even) .pic{order:0}.pic{padding:32px 16px 0;max-height:500px}.pic.two{gap:12px}.pic.crop{padding:20px}
+.dec{grid-template-columns:minmax(0,1fr)}.dec .cost{margin-top:0;padding-top:14px}
+.flow{grid-template-columns:minmax(0,1fr)}.flow li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-13px;translate:-50% 0;rotate:90deg}}
+.back{position:absolute;z-index:1;top:16px;left:max(5vw,20px);font-size:15px;padding:10px 0}
+</style></head><body>
+<a class="back" href="../products.html">← Product</a>
+
+<header><div class="in">
+<div class="txt"><h1>PriceSnap</h1>
+<p class="lead">Take a photo of a product and see what large stores charge for it.</p>
+<p class="meta">Product case study, January 2027<br>Working prototype for iPhone</p></div>
+<div class="pair"><div class="phone"><img src="img/home.jpg" alt="PriceSnap home screen with a button to snap a product and recent searches below"></div>
+<div class="phone"><img src="img/result.jpg" alt="Result for a desk lamp: lowest price found, $68"></div></div>
+</div></header>
+
+<main>
+<section class="band"><div class="in why">
+<h2>You can see it. You can't always name it.</h2>
+<div><p>Comparing prices starts with typing the right model name. That's hard when the product is on a friend's desk or a shop shelf. Then come the tabs: different versions, shipping added at the end, and stores you've never heard of.</p>
+<p>PriceSnap starts from a photo. It works out what the product is, checks the name with you, and puts prices from large stores in one list.</p></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+<h2>From photo to purchase</h2>
+<ol class="steps">
+<li class="step"><div><h3>Check the name</h3><p>PriceSnap names the product and says what in the photo points to it. If the model isn't clear, it offers other likely ones. The name can be edited before any search starts.</p></div>
+<div class="pic"><div class="phone"><img src="img/confirm.jpg" alt="A screen asking Is this it?, with the suggested name and two other likely models"></div></div></li>
+<li class="step"><div><h3>Compare like with like</h3><p>Totals include shipping when the store shows it. A different color, size or version is labeled and listed after the exact matches, even when it costs less.</p></div>
+<div class="pic crop"><img src="img/offers.jpg" alt="Three offers. A cheaper refurbished lamp in another color is listed last and marked not an exact match"></div></li>
+<li class="step"><div><h3>Discover what goes with it</h3><p>The Discover page suggests products based on past searches, each with the lowest price found. Every suggestion names the search it came from.</p></div>
+<div class="pic"><div class="phone"><img src="img/discover.jpg" alt="Discover page: a floor lamp suggested because of a desk lamp search, and packing cubes because of a backpack search"></div></div></li>
+<li class="step"><div><h3>Remember where you bought it</h3><p>Searches are saved to the account. After buying, people can record the store, the price, and whether it was online or in person. Later suggestions then go with what they own, instead of repeating it.</p></div>
+<div class="pic"><div class="phone"><img src="img/history.jpg" alt="Search history by day, with a backpack marked as bought in store for $88"></div></div></li>
+</ol>
+<p class="note">Screens are from the running iPhone app, in a simulator. The products, stores and prices in them are made up.</p>
+</div></section>
+
+<section class="band dark"><div class="in">
+<h2>Three decisions that shaped it</h2>
+<ul class="dec">
+<li><h3>Large stores only</h3><p>Results come from a fixed list of large retailers and big brands' own stores. Person-to-person marketplaces are left out.</p><p class="cost">The cost: a small shop may be cheaper, and PriceSnap won't show it.</p></li>
+<li><h3>Ask before searching</h3><p>A confident wrong answer wastes more time than a question. So the app shows its guess and its reason first, then waits for a yes.</p><p class="cost">The cost: one more tap on every photo.</p></li>
+<li><h3>No remembered prices</h3><p>An AI model can recall an old price and make it sound current. PriceSnap tells it to use only prices it saw in that search.</p><p class="cost">The cost: fewer results, and sometimes none.</p></li>
+</ul></div></section>
+
+<section class="band bone"><div class="in">
+<h2>How a search works</h2>
+<ol class="flow">
+<li><b>iPhone</b><span>A photo, or a typed product name</span></li>
+<li><b>Claude Opus 5.6</b><span>Names the product. Once the person confirms, it searches the web within the store list</span></li>
+<li><b>PriceSnap server</b><span>Checks every link again and drops any that isn't on a listed store's own site</span></li>
+<li><b>Account</b><span>Keeps the result, so it can be found, checked again or deleted</span></li>
+</ol>
+<div class="rules"><h3>What the model is told to do</h3><ul>
+<li>Never estimate a price or fill one in from memory.</li>
+<li>Leave out expired deals, sold-out items, and prices that need a trade-in or contract.</li>
+<li>Say so when a price needs a coupon or membership.</li>
+<li>For suggestions, infer shopping taste only. Never hint at health, religion, money trouble or age.</li>
+</ul></div>
+<div class="rules"><h3>What is kept</h3><div>
+<p>Searches, saved items and recorded purchases are kept in the account, and whoever runs PriceSnap can see them. The app says this at sign-up.</p>
+<p style="margin-top:14px">Photos are sent to Claude to identify the product, but are stored only on the phone. Deleting the account deletes its history.</p></div></div>
+</div></section>
+
+<section class="band"><div class="in why">
+<h2>What has been tested</h2>
+<div><p>The full path works in the iPhone simulator with sample results: signing up, searching by photo or name, suggestions, history and recording a purchase. Tests also confirm that one account can't read another's history, and that look-alike store addresses are dropped.</p>
+<p><strong>What this doesn't show:</strong> how often it names a real product correctly, or how close its prices are to the store's page. That's the next test.</p></div>
+</div></section>
+
+<section class="band bone"><div class="in next">
+<div><h2>Next</h2><ul>
+<li>Try real products, and check each price against the store's page.</li>
+<li>Use it on an iPhone in an actual shop, with real light and clutter.</li>
+<li>Measure the cost and time of each search.</li>
+<li>Put hosting, a privacy policy and verified sign-up in place before a small beta.</li></ul></div>
+<div><h2>What a beta should answer</h2><ul>
+<li><strong>Does it know the product?</strong> Share of photos where the first name is accepted unedited.</li>
+<li><strong>Are the prices right?</strong> Share of prices that match the store's page when opened.</li>
+<li><strong>Does it help people buy?</strong> Searches that end in a recorded purchase, and where.</li></ul></div>
+</div></section>
+</main>
+
+<footer class="band dark"><div class="in">
+<h2>My role</h2>
+<div><p>I set the concept, scope and product decisions.</p>
+<small>PriceSnap is a working title and a prototype, not a released product. It has no connection to the stores it searches.</small></div>
+</div></footer>
+</body></html>

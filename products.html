@@ -38,7 +38,8 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .slide img{width:52cqw;margin-top:7cqw;border:1.1cqw solid #2b2824;border-radius:7.5cqw;box-shadow:0 4cqw 9cqw -4cqw rgba(50,38,26,.5)}
 .slide.cream{background:#e9e5df url(dew/img/cover.jpg) 50% 20%/cover}.slide.cream h3{font-size:19cqw;letter-spacing:-.07em}
 .slide.dark{background:#35312c;color:#f6f3ee}.slide.blush{background:#e6c3b0;color:#3a2f28}
-.slide.end{justify-content:center}.slide.end h3{margin-top:0;font-size:14cqw}
+.slide.paper{background:#e9e5df;color:#1c1c1c}.slide.paper.first h3{font-size:16cqw;letter-spacing:-.06em}.slide.ink{background:#171717;color:#fff}.slide.coral{background:#ff6a45;color:#1c1c1c}
+.slide.end{justify-content:center}.slide.end h3{margin-top:0;font-size:14cqw}.slide.ink.end h3{font-size:11.5cqw;margin-inline:16cqw}
 .slide.end a{font-size:17px;font-weight:500;margin-top:7cqw;padding:12px 26px;border-radius:99px;background:#f6f3ee;color:#35312c}
 .media button{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#222;font:22px/1 Inter,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.2)}
 .media button:focus-visible{outline:3px solid var(--accent)}.media button[hidden]{display:none}.prev{left:12px}.next{right:12px}
@@ -51,6 +52,27 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 <nav aria-label="Main"><div class="in"><a class="name" href="./">Yufei (Olivia) Wu</a><a href="./">About</a><a href="products.html" aria-current="page">Product</a></div></nav>
 <main class="feed">
 <h1>Product</h1>
+
+<article class="post">
+  <header><img src="pricesnap/img/icon.png" alt=""><div><h2>PriceSnap</h2><p class="sub">Working prototype · iPhone · Jan 2027</p></div></header>
+  <div class="media">
+    <div class="slides" tabindex="0" role="region" aria-label="PriceSnap in five slides">
+      <div class="slide paper first"><h3>PriceSnap</h3><p>Take a photo of a product. See what large stores charge.</p><img src="pricesnap/img/home.jpg" alt="PriceSnap home screen with a button to snap a product"></div>
+      <div class="slide coral"><h3>It asks before it searches</h3><p>You check the name, so you compare the right thing.</p><img src="pricesnap/img/confirm.jpg" alt="A screen asking Is this it?, with the suggested product name"></div>
+      <div class="slide ink"><h3>One list of prices</h3><p>From large retailers and brands' own stores.</p><img src="pricesnap/img/result.jpg" alt="Lowest price found for a desk lamp"></div>
+      <div class="slide paper"><h3>Finds that fit you</h3><p>Suggestions from past searches, each with the lowest price found.</p><img src="pricesnap/img/discover.jpg" alt="Discover page with suggested products and prices"></div>
+      <div class="slide ink end"><h3>Know where you bought it</h3><p>Keep every search, and record purchases online or in store.</p><a href="pricesnap/">See the full story</a></div>
+    </div>
+    <button class="prev" type="button" aria-label="Previous slide" hidden>‹</button><button class="next" type="button" aria-label="Next slide">›</button>
+  </div>
+  <div class="dots" aria-hidden="true"></div>
+  <div class="text">
+    <p>Meet PriceSnap: photograph a product and compare prices from large stores.</p>
+    <p>It's hard to compare prices for something you can't name. PriceSnap suggests the name, checks it with you, then searches.</p>
+    <a class="more" href="pricesnap/">Read the case study</a>
+    <p class="sub">Screens show made-up products, stores and prices.</p>
+  </div>
+</article>
 
 <article class="post">
   <header><img src="dew/img/icon.png" alt=""><div><h2>dew</h2><p class="sub">Working prototype · iPhone and web · Dec 2026</p></div></header>
@@ -74,7 +96,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </article>
 
 </main>
-<footer>© 2026 Yufei (Olivia) Wu · Last updated Dec 2026</footer>
+<footer>© 2026 Yufei (Olivia) Wu · Last updated Jan 2027</footer>
 <script>
 for (const post of document.querySelectorAll('.post')) {
   const box = post.querySelector('.slides'), prev = post.querySelector('.prev'), next = post.querySelector('.next'), dots = post.querySelector('.dots');
